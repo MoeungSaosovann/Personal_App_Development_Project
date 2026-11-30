@@ -1,0 +1,57 @@
+﻿using carDealer_Management_System.Forms;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace carDealer_Management_System
+{
+    public partial class MAIN : Form
+    {
+        public MAIN()
+        {
+            InitializeComponent();
+        }
+
+        private void loginToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void MAIN_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void loginToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void vehicalToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void supplierToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cosutmerToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void brandToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Brand brand = new Brand();
+            brand.ShowDialog();
+        }
+    }
+}
