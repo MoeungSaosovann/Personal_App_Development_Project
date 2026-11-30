@@ -72,6 +72,7 @@ namespace carDealer_Management_System.Forms
             if (brandID == 0)
             {
                 MessageBox.Show("Please Select Brand");
+                return;
             }
 
             string brand_name = txtBox.Text;

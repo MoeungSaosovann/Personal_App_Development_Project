@@ -50,6 +50,7 @@
             this.roleToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.rolePermissionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.usersToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.catagoriyToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -79,12 +80,13 @@
             // logoutToolStripMenuItem
             // 
             this.logoutToolStripMenuItem.Name = "logoutToolStripMenuItem";
-            this.logoutToolStripMenuItem.Size = new System.Drawing.Size(180, 26);
+            this.logoutToolStripMenuItem.Size = new System.Drawing.Size(129, 26);
             this.logoutToolStripMenuItem.Text = "Logout";
             // 
             // manageProductionToolStripMenuItem
             // 
             this.manageProductionToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.catagoriyToolStripMenuItem,
             this.brandToolStripMenuItem,
             this.productToolStripMenuItem,
             this.stockToolStripMenuItem,
@@ -223,6 +225,13 @@
             this.usersToolStripMenuItem.Size = new System.Drawing.Size(191, 26);
             this.usersToolStripMenuItem.Text = "Users";
             // 
+            // catagoriyToolStripMenuItem
+            // 
+            this.catagoriyToolStripMenuItem.Name = "catagoriyToolStripMenuItem";
+            this.catagoriyToolStripMenuItem.Size = new System.Drawing.Size(180, 26);
+            this.catagoriyToolStripMenuItem.Text = "Categories";
+            this.catagoriyToolStripMenuItem.Click += new System.EventHandler(this.catagoriesToolStripMenuItem_Click);
+            // 
             // MAIN
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -267,6 +276,7 @@
         private System.Windows.Forms.ToolStripMenuItem roleToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem rolePermissionToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem usersToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem catagoriyToolStripMenuItem;
     }
 }
 

@@ -53,5 +53,11 @@ namespace carDealer_Management_System
             Brand brand = new Brand();
             brand.ShowDialog();
         }
+
+        private void catagoriesToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Categories catagories = new Categories();
+            catagories.ShowDialog();
+        }
     }
 }
