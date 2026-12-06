@@ -32,7 +32,7 @@
             this.txtBoxProductName = new System.Windows.Forms.TextBox();
             this.cbBrand = new System.Windows.Forms.ComboBox();
             this.label2 = new System.Windows.Forms.Label();
-            this.numericUpPrice = new System.Windows.Forms.NumericUpDown();
+            this.numericPrice = new System.Windows.Forms.NumericUpDown();
             this.numericModelYear = new System.Windows.Forms.NumericUpDown();
             this.label1 = new System.Windows.Forms.Label();
             this.cbCategory = new System.Windows.Forms.ComboBox();
@@ -42,7 +42,7 @@
             this.btnUpdate = new System.Windows.Forms.Button();
             this.btnDelete = new System.Windows.Forms.Button();
             this.dgvProduct = new System.Windows.Forms.DataGridView();
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpPrice)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericPrice)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericModelYear)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvProduct)).BeginInit();
             this.SuspendLayout();
@@ -85,30 +85,30 @@
             this.label2.Text = "Brand";
             this.label2.Click += new System.EventHandler(this.label2_Click);
             // 
-            // numericUpPrice
+            // numericPrice
             // 
-            this.numericUpPrice.DecimalPlaces = 2;
-            this.numericUpPrice.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.numericUpPrice.Location = new System.Drawing.Point(181, 184);
-            this.numericUpPrice.Maximum = new decimal(new int[] {
-            100000,
+            this.numericPrice.DecimalPlaces = 2;
+            this.numericPrice.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.numericPrice.Location = new System.Drawing.Point(181, 184);
+            this.numericPrice.Maximum = new decimal(new int[] {
+            1000000000,
             0,
             0,
             0});
-            this.numericUpPrice.Minimum = new decimal(new int[] {
+            this.numericPrice.Minimum = new decimal(new int[] {
             1000,
             0,
             0,
             0});
-            this.numericUpPrice.Name = "numericUpPrice";
-            this.numericUpPrice.Size = new System.Drawing.Size(381, 31);
-            this.numericUpPrice.TabIndex = 4;
-            this.numericUpPrice.Value = new decimal(new int[] {
+            this.numericPrice.Name = "numericPrice";
+            this.numericPrice.Size = new System.Drawing.Size(381, 31);
+            this.numericPrice.TabIndex = 4;
+            this.numericPrice.Value = new decimal(new int[] {
             1000,
             0,
             0,
             0});
-            this.numericUpPrice.ValueChanged += new System.EventHandler(this.numericUpDown1_ValueChanged);
+            this.numericPrice.ValueChanged += new System.EventHandler(this.numericUpDown1_ValueChanged);
             // 
             // numericModelYear
             // 
@@ -194,6 +194,7 @@
             this.btnUpdate.TabIndex = 11;
             this.btnUpdate.Text = "Update";
             this.btnUpdate.UseVisualStyleBackColor = true;
+            this.btnUpdate.Click += new System.EventHandler(this.btnUpdate_Click);
             // 
             // btnDelete
             // 
@@ -204,6 +205,7 @@
             this.btnDelete.TabIndex = 12;
             this.btnDelete.Text = "Delete";
             this.btnDelete.UseVisualStyleBackColor = true;
+            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
             // 
             // dgvProduct
             // 
@@ -220,6 +222,7 @@
             this.dgvProduct.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvProduct.Size = new System.Drawing.Size(545, 257);
             this.dgvProduct.TabIndex = 13;
+            this.dgvProduct.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvProduct_CellClick);
             // 
             // ProductForm
             // 
@@ -235,7 +238,7 @@
             this.Controls.Add(this.cbCategory);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.numericModelYear);
-            this.Controls.Add(this.numericUpPrice);
+            this.Controls.Add(this.numericPrice);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.cbBrand);
             this.Controls.Add(this.txtBoxProductName);
@@ -244,7 +247,7 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "ProductForm";
             this.Load += new System.EventHandler(this.ProductForm_Load);
-            ((System.ComponentModel.ISupportInitialize)(this.numericUpPrice)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.numericPrice)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numericModelYear)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvProduct)).EndInit();
             this.ResumeLayout(false);
@@ -258,7 +261,7 @@
         private System.Windows.Forms.TextBox txtBoxProductName;
         private System.Windows.Forms.ComboBox cbBrand;
         private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.NumericUpDown numericUpPrice;
+        private System.Windows.Forms.NumericUpDown numericPrice;
         private System.Windows.Forms.NumericUpDown numericModelYear;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.ComboBox cbCategory;

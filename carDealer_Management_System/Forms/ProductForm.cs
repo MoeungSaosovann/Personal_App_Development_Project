@@ -9,6 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace carDealer_Management_System.Forms
 {
@@ -17,6 +18,8 @@ namespace carDealer_Management_System.Forms
         ProductService productService = new ProductService();
         BrandService brandService = new BrandService();
         CategoriesService categoryService = new CategoriesService();
+
+        int productId = 0;
 
         public ProductForm()
         {
@@ -47,7 +50,7 @@ namespace carDealer_Management_System.Forms
         {
             LoadProduct();
             numericModelYear.ResetText();
-            numericUpPrice.ResetText();
+            numericPrice.ResetText();
             LoadBrand();
             LoadCategory();
         }
@@ -87,7 +90,7 @@ namespace carDealer_Management_System.Forms
             int brand_id = Convert.ToInt32(cbBrand.SelectedValue);
             int category_id = Convert.ToInt32(cbCategory.SelectedValue);
             int model_year = Convert.ToInt32(numericModelYear.Value);
-            decimal list_price = Convert.ToDecimal(numericUpPrice.Value);
+            decimal list_price = Convert.ToDecimal(numericPrice.Value);
 
             if (string.IsNullOrWhiteSpace(product_name))
             {
@@ -117,6 +120,96 @@ namespace carDealer_Management_System.Forms
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
+            }
+        }
+
+        private void dgvProduct_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0)
+            {
+                DataGridViewRow row = dgvProduct.Rows[e.RowIndex];
+                productId = Convert.ToInt32(row.Cells["ProductId"].Value);
+                txtBoxProductName.Text = row.Cells["ProductName"].Value.ToString();
+                cbBrand.Text = row.Cells["BrandName"].Value.ToString();
+                cbCategory.Text = row.Cells["CategoryName"].Value.ToString();
+                numericModelYear.Value = Convert.ToInt32(row.Cells["ModelYear"].Value);
+                numericPrice.Value = Convert.ToDecimal(row.Cells["ListPrice"].Value);
+            }
+        }
+
+        private void btnUpdate_Click(object sender, EventArgs e)
+        {
+            if  (productId ==0 )
+            {
+                MessageBox.Show("Please Select Product");
+            }
+            string product_name = txtBoxProductName.Text;
+            int brand_id = Convert.ToInt32(cbBrand.SelectedValue);
+            int category_id = Convert.ToInt32(cbCategory.SelectedValue);
+            int model_year = Convert.ToInt32(numericModelYear.Value);
+            decimal list_price = Convert.ToDecimal(numericPrice.Value);
+
+            if (string.IsNullOrWhiteSpace(product_name))
+            {
+                MessageBox.Show("Please Input Product Name");
+                return;
+            }
+            try
+            {
+                Product product = new Product();
+                product.ProductId = productId;
+                product.ProductName = product_name;
+                product.BrandId = brand_id;
+                product.CategoryId = category_id;
+                product.ModelYear = model_year;
+                product.ListPrice = list_price;
+
+                bool result = productService.Update(product);
+                if (result)
+                {
+                    MessageBox.Show("Update successfully");
+                    LoadProduct();
+                }
+                else
+                {
+                    MessageBox.Show("Update unsuccess");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+            if (productId == 0)
+            {
+                MessageBox.Show("Please Select Product");
+            }
+            else if (productId != 0)
+            {
+
+                DialogResult result = MessageBox.Show("Are you Sure to Delete this ?",
+                   "Comfire Delete",
+                   MessageBoxButtons.YesNo,
+                   MessageBoxIcon.Question
+                   );
+                try
+                {
+                    bool isDelete = productService.Delete(productId);
+                    if (isDelete)
+                    {
+                        MessageBox.Show("Delete Success");
+                        txtBoxProductName.Clear();
+                        LoadProduct();
+                        productId = 0;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
             }
         }
     }

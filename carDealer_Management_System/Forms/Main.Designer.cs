@@ -39,12 +39,11 @@
             this.manageSaleToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.cosutmerToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.orderToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.itemToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.staffToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.storeToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.manageUsersToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.roleToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.usersToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.roleToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.menuStrip1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -74,7 +73,7 @@
             // logoutToolStripMenuItem
             // 
             this.logoutToolStripMenuItem.Name = "logoutToolStripMenuItem";
-            this.logoutToolStripMenuItem.Size = new System.Drawing.Size(180, 26);
+            this.logoutToolStripMenuItem.Size = new System.Drawing.Size(129, 26);
             this.logoutToolStripMenuItem.Text = "Logout";
             // 
             // manageProductionToolStripMenuItem
@@ -92,28 +91,28 @@
             // catagoriyToolStripMenuItem
             // 
             this.catagoriyToolStripMenuItem.Name = "catagoriyToolStripMenuItem";
-            this.catagoriyToolStripMenuItem.Size = new System.Drawing.Size(180, 26);
+            this.catagoriyToolStripMenuItem.Size = new System.Drawing.Size(154, 26);
             this.catagoriyToolStripMenuItem.Text = "Categories";
             this.catagoriyToolStripMenuItem.Click += new System.EventHandler(this.catagoriesToolStripMenuItem_Click);
             // 
             // brandToolStripMenuItem
             // 
             this.brandToolStripMenuItem.Name = "brandToolStripMenuItem";
-            this.brandToolStripMenuItem.Size = new System.Drawing.Size(180, 26);
+            this.brandToolStripMenuItem.Size = new System.Drawing.Size(154, 26);
             this.brandToolStripMenuItem.Text = "Brand";
             this.brandToolStripMenuItem.Click += new System.EventHandler(this.brandToolStripMenuItem_Click);
             // 
             // productToolStripMenuItem
             // 
             this.productToolStripMenuItem.Name = "productToolStripMenuItem";
-            this.productToolStripMenuItem.Size = new System.Drawing.Size(180, 26);
+            this.productToolStripMenuItem.Size = new System.Drawing.Size(154, 26);
             this.productToolStripMenuItem.Text = "Product";
             this.productToolStripMenuItem.Click += new System.EventHandler(this.productToolStripMenuItem_Click);
             // 
             // stockToolStripMenuItem
             // 
             this.stockToolStripMenuItem.Name = "stockToolStripMenuItem";
-            this.stockToolStripMenuItem.Size = new System.Drawing.Size(180, 26);
+            this.stockToolStripMenuItem.Size = new System.Drawing.Size(154, 26);
             this.stockToolStripMenuItem.Text = "Stock";
             // 
             // manageSaleToolStripMenuItem
@@ -137,17 +136,9 @@
             // 
             // orderToolStripMenuItem
             // 
-            this.orderToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.itemToolStripMenuItem});
             this.orderToolStripMenuItem.Name = "orderToolStripMenuItem";
             this.orderToolStripMenuItem.Size = new System.Drawing.Size(180, 26);
             this.orderToolStripMenuItem.Text = "Order";
-            // 
-            // itemToolStripMenuItem
-            // 
-            this.itemToolStripMenuItem.Name = "itemToolStripMenuItem";
-            this.itemToolStripMenuItem.Size = new System.Drawing.Size(111, 26);
-            this.itemToolStripMenuItem.Text = "Item";
             // 
             // staffToolStripMenuItem
             // 
@@ -171,17 +162,17 @@
             this.manageUsersToolStripMenuItem.Size = new System.Drawing.Size(121, 25);
             this.manageUsersToolStripMenuItem.Text = "Manage Users";
             // 
-            // roleToolStripMenuItem
-            // 
-            this.roleToolStripMenuItem.Name = "roleToolStripMenuItem";
-            this.roleToolStripMenuItem.Size = new System.Drawing.Size(180, 26);
-            this.roleToolStripMenuItem.Text = "Role";
-            // 
             // usersToolStripMenuItem
             // 
             this.usersToolStripMenuItem.Name = "usersToolStripMenuItem";
-            this.usersToolStripMenuItem.Size = new System.Drawing.Size(180, 26);
+            this.usersToolStripMenuItem.Size = new System.Drawing.Size(119, 26);
             this.usersToolStripMenuItem.Text = "Users";
+            // 
+            // roleToolStripMenuItem
+            // 
+            this.roleToolStripMenuItem.Name = "roleToolStripMenuItem";
+            this.roleToolStripMenuItem.Size = new System.Drawing.Size(119, 26);
+            this.roleToolStripMenuItem.Text = "Role";
             // 
             // MAIN
             // 
@@ -216,7 +207,6 @@
         private System.Windows.Forms.ToolStripMenuItem manageUsersToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem cosutmerToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem orderToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem itemToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem staffToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem storeToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem roleToolStripMenuItem;
