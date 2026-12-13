@@ -85,6 +85,7 @@
             this.stockToolStripMenuItem});
             this.manageProductionToolStripMenuItem.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.manageProductionToolStripMenuItem.Name = "manageProductionToolStripMenuItem";
+            this.manageProductionToolStripMenuItem.ShowShortcutKeys = false;
             this.manageProductionToolStripMenuItem.Size = new System.Drawing.Size(158, 25);
             this.manageProductionToolStripMenuItem.Text = "Manage Production";
             // 
@@ -112,8 +113,9 @@
             // stockToolStripMenuItem
             // 
             this.stockToolStripMenuItem.Name = "stockToolStripMenuItem";
-            this.stockToolStripMenuItem.Size = new System.Drawing.Size(154, 26);
+            this.stockToolStripMenuItem.Size = new System.Drawing.Size(180, 26);
             this.stockToolStripMenuItem.Text = "Stock";
+            this.stockToolStripMenuItem.Click += new System.EventHandler(this.stockToolStripMenuItem_Click);
             // 
             // manageSaleToolStripMenuItem
             // 
@@ -124,6 +126,7 @@
             this.storeToolStripMenuItem});
             this.manageSaleToolStripMenuItem.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.manageSaleToolStripMenuItem.Name = "manageSaleToolStripMenuItem";
+            this.manageSaleToolStripMenuItem.ShowShortcutKeys = false;
             this.manageSaleToolStripMenuItem.Size = new System.Drawing.Size(111, 25);
             this.manageSaleToolStripMenuItem.Text = "Manage Sale";
             // 
@@ -151,6 +154,7 @@
             this.storeToolStripMenuItem.Name = "storeToolStripMenuItem";
             this.storeToolStripMenuItem.Size = new System.Drawing.Size(180, 26);
             this.storeToolStripMenuItem.Text = "Store";
+            this.storeToolStripMenuItem.Click += new System.EventHandler(this.storeToolStripMenuItem_Click);
             // 
             // manageUsersToolStripMenuItem
             // 
