@@ -28,24 +28,11 @@ namespace carDealer_Management_System
 
         }
 
-        private void loginToolStripMenuItem1_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void vehicalToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void supplierToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
 
         private void cosutmerToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
+            CustomerForm form = new CustomerForm();
+            form.ShowDialog();
         }
 
         private void brandToolStripMenuItem_Click(object sender, EventArgs e)
@@ -76,6 +63,24 @@ namespace carDealer_Management_System
         {
            StockForm stockForm = new StockForm();
            stockForm.ShowDialog();
+        }
+
+        private void orderToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            OrderForm orderForm = new OrderForm();
+            orderForm.ShowDialog();
+        }
+
+        private void vehicleToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            VehicleForm vehicle = new VehicleForm();
+            vehicle.ShowDialog();
+        }
+
+        private void suppliersToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            SupplierForm supplierForm = new SupplierForm();
+            supplierForm.ShowDialog();
         }
     }
 }
