@@ -53,10 +53,13 @@
             this.dtpOrderDate = new System.Windows.Forms.DateTimePicker();
             this.label7 = new System.Windows.Forms.Label();
             this.flpBrand = new System.Windows.Forms.FlowLayoutPanel();
-            this.flpCategory = new System.Windows.Forms.FlowLayoutPanel();
-            this.flpProduct = new System.Windows.Forms.FlowLayoutPanel();
-            this.flpVehicle = new System.Windows.Forms.FlowLayoutPanel();
             this.dgvCart = new System.Windows.Forms.DataGridView();
+            this.colProductName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colVIN = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colEngineNum = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colColor = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colPurchasePrice = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colVehicleId = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.label11 = new System.Windows.Forms.Label();
             this.label12 = new System.Windows.Forms.Label();
             this.label13 = new System.Windows.Forms.Label();
@@ -70,6 +73,9 @@
             this.label17 = new System.Windows.Forms.Label();
             this.label18 = new System.Windows.Forms.Label();
             this.label19 = new System.Windows.Forms.Label();
+            this.flpCategory = new System.Windows.Forms.FlowLayoutPanel();
+            this.flpProduct = new System.Windows.Forms.FlowLayoutPanel();
+            this.flpVehicle = new System.Windows.Forms.FlowLayoutPanel();
             this.Customer.SuspendLayout();
             this.Order.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvCart)).BeginInit();
@@ -94,7 +100,7 @@
             this.Customer.Controls.Add(this.rdbExistingCustomer);
             this.Customer.Location = new System.Drawing.Point(3, 4);
             this.Customer.Name = "Customer";
-            this.Customer.Size = new System.Drawing.Size(405, 234);
+            this.Customer.Size = new System.Drawing.Size(542, 234);
             this.Customer.TabIndex = 0;
             this.Customer.TabStop = false;
             this.Customer.Text = "Customer";
@@ -102,48 +108,48 @@
             // txtCity
             // 
             this.txtCity.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtCity.Location = new System.Drawing.Point(296, 188);
+            this.txtCity.Location = new System.Drawing.Point(345, 188);
             this.txtCity.Name = "txtCity";
-            this.txtCity.Size = new System.Drawing.Size(103, 26);
+            this.txtCity.Size = new System.Drawing.Size(175, 26);
             this.txtCity.TabIndex = 13;
             // 
             // txtEmail
             // 
             this.txtEmail.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtEmail.Location = new System.Drawing.Point(296, 156);
+            this.txtEmail.Location = new System.Drawing.Point(345, 156);
             this.txtEmail.Name = "txtEmail";
-            this.txtEmail.Size = new System.Drawing.Size(103, 26);
+            this.txtEmail.Size = new System.Drawing.Size(175, 26);
             this.txtEmail.TabIndex = 12;
             // 
             // txtPhone
             // 
             this.txtPhone.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPhone.Location = new System.Drawing.Point(296, 124);
+            this.txtPhone.Location = new System.Drawing.Point(345, 124);
             this.txtPhone.Name = "txtPhone";
-            this.txtPhone.Size = new System.Drawing.Size(103, 26);
+            this.txtPhone.Size = new System.Drawing.Size(175, 26);
             this.txtPhone.TabIndex = 11;
             // 
             // txtLastName
             // 
             this.txtLastName.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtLastName.Location = new System.Drawing.Point(296, 90);
+            this.txtLastName.Location = new System.Drawing.Point(345, 90);
             this.txtLastName.Name = "txtLastName";
-            this.txtLastName.Size = new System.Drawing.Size(103, 26);
+            this.txtLastName.Size = new System.Drawing.Size(175, 26);
             this.txtLastName.TabIndex = 10;
             // 
             // txtFirstName
             // 
             this.txtFirstName.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtFirstName.Location = new System.Drawing.Point(296, 56);
+            this.txtFirstName.Location = new System.Drawing.Point(345, 56);
             this.txtFirstName.Name = "txtFirstName";
-            this.txtFirstName.Size = new System.Drawing.Size(103, 26);
+            this.txtFirstName.Size = new System.Drawing.Size(175, 26);
             this.txtFirstName.TabIndex = 9;
             // 
             // label6
             // 
             this.label6.AutoSize = true;
             this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.Location = new System.Drawing.Point(197, 191);
+            this.label6.Location = new System.Drawing.Point(246, 191);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(35, 20);
             this.label6.TabIndex = 8;
@@ -154,7 +160,7 @@
             // 
             this.label5.AutoSize = true;
             this.label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(197, 159);
+            this.label5.Location = new System.Drawing.Point(246, 159);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(48, 20);
             this.label5.TabIndex = 7;
@@ -164,7 +170,7 @@
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(197, 127);
+            this.label4.Location = new System.Drawing.Point(246, 127);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(55, 20);
             this.label4.TabIndex = 6;
@@ -174,7 +180,7 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(197, 93);
+            this.label3.Location = new System.Drawing.Point(246, 93);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(86, 20);
             this.label3.TabIndex = 5;
@@ -184,7 +190,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(197, 59);
+            this.label2.Location = new System.Drawing.Point(246, 59);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(86, 20);
             this.label2.TabIndex = 4;
@@ -197,7 +203,7 @@
             this.cbSelectCustomer.FormattingEnabled = true;
             this.cbSelectCustomer.Location = new System.Drawing.Point(20, 104);
             this.cbSelectCustomer.Name = "cbSelectCustomer";
-            this.cbSelectCustomer.Size = new System.Drawing.Size(155, 24);
+            this.cbSelectCustomer.Size = new System.Drawing.Size(198, 24);
             this.cbSelectCustomer.TabIndex = 3;
             // 
             // label1
@@ -214,7 +220,7 @@
             // 
             this.rdbNewCustomer.AutoSize = true;
             this.rdbNewCustomer.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.rdbNewCustomer.Location = new System.Drawing.Point(201, 19);
+            this.rdbNewCustomer.Location = new System.Drawing.Point(250, 19);
             this.rdbNewCustomer.Name = "rdbNewCustomer";
             this.rdbNewCustomer.Size = new System.Drawing.Size(131, 24);
             this.rdbNewCustomer.TabIndex = 1;
@@ -244,9 +250,9 @@
             this.Order.Controls.Add(this.cbOrderStatus);
             this.Order.Controls.Add(this.dtpOrderDate);
             this.Order.Controls.Add(this.label7);
-            this.Order.Location = new System.Drawing.Point(414, 4);
+            this.Order.Location = new System.Drawing.Point(609, 4);
             this.Order.Name = "Order";
-            this.Order.Size = new System.Drawing.Size(382, 234);
+            this.Order.Size = new System.Drawing.Size(466, 234);
             this.Order.TabIndex = 1;
             this.Order.TabStop = false;
             this.Order.Text = "Order";
@@ -289,6 +295,7 @@
             this.cbStore.Name = "cbStore";
             this.cbStore.Size = new System.Drawing.Size(187, 28);
             this.cbStore.TabIndex = 18;
+            this.cbStore.SelectedIndexChanged += new System.EventHandler(this.cbStore_SelectedIndexChanged);
             // 
             // cbStaff
             // 
@@ -332,31 +339,11 @@
             // 
             // flpBrand
             // 
+            this.flpBrand.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.flpBrand.Location = new System.Drawing.Point(5, 262);
             this.flpBrand.Name = "flpBrand";
             this.flpBrand.Size = new System.Drawing.Size(404, 92);
             this.flpBrand.TabIndex = 2;
-            // 
-            // flpCategory
-            // 
-            this.flpCategory.Location = new System.Drawing.Point(3, 380);
-            this.flpCategory.Name = "flpCategory";
-            this.flpCategory.Size = new System.Drawing.Size(404, 90);
-            this.flpCategory.TabIndex = 3;
-            // 
-            // flpProduct
-            // 
-            this.flpProduct.Location = new System.Drawing.Point(3, 496);
-            this.flpProduct.Name = "flpProduct";
-            this.flpProduct.Size = new System.Drawing.Size(404, 90);
-            this.flpProduct.TabIndex = 4;
-            // 
-            // flpVehicle
-            // 
-            this.flpVehicle.Location = new System.Drawing.Point(3, 612);
-            this.flpVehicle.Name = "flpVehicle";
-            this.flpVehicle.Size = new System.Drawing.Size(404, 135);
-            this.flpVehicle.TabIndex = 5;
             // 
             // dgvCart
             // 
@@ -365,12 +352,55 @@
             this.dgvCart.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvCart.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
             this.dgvCart.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvCart.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.colProductName,
+            this.colVIN,
+            this.colEngineNum,
+            this.colColor,
+            this.colPurchasePrice,
+            this.colVehicleId});
             this.dgvCart.Location = new System.Drawing.Point(414, 244);
             this.dgvCart.Name = "dgvCart";
             this.dgvCart.ReadOnly = true;
             this.dgvCart.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvCart.Size = new System.Drawing.Size(381, 342);
+            this.dgvCart.Size = new System.Drawing.Size(663, 342);
             this.dgvCart.TabIndex = 6;
+            // 
+            // colProductName
+            // 
+            this.colProductName.HeaderText = "Product Name";
+            this.colProductName.Name = "colProductName";
+            this.colProductName.ReadOnly = true;
+            // 
+            // colVIN
+            // 
+            this.colVIN.HeaderText = "VIN";
+            this.colVIN.Name = "colVIN";
+            this.colVIN.ReadOnly = true;
+            // 
+            // colEngineNum
+            // 
+            this.colEngineNum.HeaderText = "Engine Number";
+            this.colEngineNum.Name = "colEngineNum";
+            this.colEngineNum.ReadOnly = true;
+            // 
+            // colColor
+            // 
+            this.colColor.HeaderText = "Vehicle Color";
+            this.colColor.Name = "colColor";
+            this.colColor.ReadOnly = true;
+            // 
+            // colPurchasePrice
+            // 
+            this.colPurchasePrice.HeaderText = "Purchase Price";
+            this.colPurchasePrice.Name = "colPurchasePrice";
+            this.colPurchasePrice.ReadOnly = true;
+            // 
+            // colVehicleId
+            // 
+            this.colVehicleId.HeaderText = "Vehicle ID";
+            this.colVehicleId.Name = "colVehicleId";
+            this.colVehicleId.ReadOnly = true;
             // 
             // label11
             // 
@@ -503,11 +533,38 @@
             this.label19.TabIndex = 33;
             this.label19.Text = "Vehicle";
             // 
+            // flpCategory
+            // 
+            this.flpCategory.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.flpCategory.Location = new System.Drawing.Point(5, 380);
+            this.flpCategory.Name = "flpCategory";
+            this.flpCategory.Size = new System.Drawing.Size(404, 92);
+            this.flpCategory.TabIndex = 34;
+            // 
+            // flpProduct
+            // 
+            this.flpProduct.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.flpProduct.Location = new System.Drawing.Point(5, 494);
+            this.flpProduct.Name = "flpProduct";
+            this.flpProduct.Size = new System.Drawing.Size(404, 92);
+            this.flpProduct.TabIndex = 3;
+            // 
+            // flpVehicle
+            // 
+            this.flpVehicle.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.flpVehicle.Location = new System.Drawing.Point(5, 613);
+            this.flpVehicle.Name = "flpVehicle";
+            this.flpVehicle.Size = new System.Drawing.Size(404, 144);
+            this.flpVehicle.TabIndex = 3;
+            // 
             // OrderForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 759);
+            this.ClientSize = new System.Drawing.Size(1084, 759);
+            this.Controls.Add(this.flpVehicle);
+            this.Controls.Add(this.flpProduct);
+            this.Controls.Add(this.flpCategory);
             this.Controls.Add(this.label19);
             this.Controls.Add(this.label18);
             this.Controls.Add(this.label17);
@@ -522,9 +579,6 @@
             this.Controls.Add(this.label12);
             this.Controls.Add(this.label13);
             this.Controls.Add(this.dgvCart);
-            this.Controls.Add(this.flpVehicle);
-            this.Controls.Add(this.flpProduct);
-            this.Controls.Add(this.flpCategory);
             this.Controls.Add(this.flpBrand);
             this.Controls.Add(this.Order);
             this.Controls.Add(this.Customer);
@@ -570,9 +624,6 @@
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.FlowLayoutPanel flpBrand;
-        private System.Windows.Forms.FlowLayoutPanel flpCategory;
-        private System.Windows.Forms.FlowLayoutPanel flpProduct;
-        private System.Windows.Forms.FlowLayoutPanel flpVehicle;
         private System.Windows.Forms.DataGridView dgvCart;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.Label label12;
@@ -587,5 +638,14 @@
         private System.Windows.Forms.Label label17;
         private System.Windows.Forms.Label label18;
         private System.Windows.Forms.Label label19;
+        private System.Windows.Forms.FlowLayoutPanel flpCategory;
+        private System.Windows.Forms.FlowLayoutPanel flpProduct;
+        private System.Windows.Forms.FlowLayoutPanel flpVehicle;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colProductName;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colVIN;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colEngineNum;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colColor;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colPurchasePrice;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colVehicleId;
     }
 }

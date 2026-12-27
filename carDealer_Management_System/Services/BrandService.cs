@@ -1,4 +1,6 @@
-﻿using System;
+﻿using carDealer_Management_System.Forms;
+using carDealer_Management_System.Model;
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
@@ -33,6 +35,36 @@ namespace carDealer_Management_System.Services
             }
             return dt;
         }
+
+        public List<BrandModel> GetBrandByStore(int storeId)
+        {
+            List<BrandModel> brands = new List<BrandModel>();
+            try
+            {
+                SqlCommand cmd = new SqlCommand();
+                cmd.CommandType = System.Data.CommandType.StoredProcedure;
+                cmd.CommandText = "production.Brand_GetByStore";
+                cmd.Connection = global.connection();
+                cmd.Parameters.Add("@store_id", SqlDbType.Int).Value = storeId;
+                SqlDataReader dr = cmd.ExecuteReader();
+                while (dr.Read())
+                {
+                    BrandModel brandModel = new BrandModel();
+                    brandModel.BrandId = Convert.ToInt32(dr["brand_id"]);
+                    brandModel.BrandName = dr["brand_name"].ToString();
+                    brands.Add(brandModel);
+                }
+                dr.Close();
+                cmd.Dispose();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            return brands;
+        }
+
+       
 
         public void Insert(string brandname)
         {

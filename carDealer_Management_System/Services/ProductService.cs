@@ -1,6 +1,7 @@
 ﻿using carDealer_Management_System.Model;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
@@ -51,7 +52,38 @@ namespace carDealer_Management_System.Services
 
             return products;
         }
+        public List<Product> GetByStoreBrandAndCategory(int storeId, int brandId, int categoryId)
+        {
+            List<Product> products = new List<Product>();
+            try
+            {
+                SqlCommand cmd = new SqlCommand();
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandText = "production.Product_GetByStoreBrandAndCategory";
+                cmd.Connection = global.connection();
+                cmd.Parameters.Add("@store_id", SqlDbType.Int).Value = storeId;
+                cmd.Parameters.Add("@brand_id", SqlDbType.Int).Value = brandId;
+                cmd.Parameters.Add("@category_id", SqlDbType.Int).Value = categoryId;
 
+                SqlDataReader dr = cmd.ExecuteReader();
+                while (dr.Read())
+                {
+                    Product product = new Product();
+                    product.ProductId = Convert.ToInt32(dr["product_id"]);
+                    product.ProductName = dr["product_name"].ToString();
+
+                    products.Add(product);
+                }
+                dr.Close();
+                cmd.Dispose();
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            return products;
+        }
         public bool Insert(Product product)
         {
             bool result = false;

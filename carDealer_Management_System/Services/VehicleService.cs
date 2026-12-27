@@ -1,6 +1,7 @@
 ﻿using carDealer_Management_System.Model;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
@@ -50,6 +51,43 @@ namespace carDealer_Management_System.Services
             }
             return vehicles;
         }
+        public List<Vehicle> GetByStoreAndProduct(int storeId, int productId)
+        {
+            List<Vehicle> vehicles = new List<Vehicle>();
+            try
+            {
+                SqlCommand cmd = new SqlCommand();
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.CommandText = "production.Vehicle_GetByStoreAndProduct";
+                cmd.Connection = global.connection();
+
+                cmd.Parameters.Add("@store_id", SqlDbType.Int).Value = storeId;
+                cmd.Parameters.Add("@product_id", SqlDbType.Int).Value = productId;
+
+                SqlDataReader dr = cmd.ExecuteReader();
+                while (dr.Read())
+                {
+                    Vehicle vehicle = new Vehicle();
+                    vehicle.ProductId = Convert.ToInt32(dr["product_id"]);
+                    vehicle.ProductName = dr["product_name"].ToString();
+                    vehicle.VehicleId = Convert.ToInt32(dr["vehicle_id"]);
+                    vehicle.VIN = dr["vin"].ToString();
+                    vehicle.EngineNum = dr["engine_number"].ToString();
+                    vehicle.Color = dr["color"].ToString();
+                    vehicle.PurchasePrice = Convert.ToDecimal(dr["purchase_price"]);
+                    vehicles.Add(vehicle);
+                }
+                dr.Close();
+                cmd.Dispose();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            return vehicles;
+
+        }
+
         public bool Insert(Vehicle vehicle)
         {
             bool result = false;
