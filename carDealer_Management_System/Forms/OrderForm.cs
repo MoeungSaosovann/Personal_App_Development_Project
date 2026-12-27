@@ -10,6 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Xml.Serialization;
 
 namespace carDealer_Management_System.Forms
 {
@@ -27,6 +28,7 @@ namespace carDealer_Management_System.Forms
         private int selectBrand = 0;
         private int selectProduct = 0;
         private int selectCategory = 0;
+        decimal subtotal = 0;
         public OrderForm()
         {
             InitializeComponent();
@@ -208,6 +210,8 @@ namespace carDealer_Management_System.Forms
                 vehicle.VehicleId
                 );
             dgvCart.ClearSelection();
+            CalculateSubTotal();
+            CalculateGrandTotal();
         }
 
         private void btnRemove_Click(object sender, EventArgs e)
@@ -219,6 +223,8 @@ namespace carDealer_Management_System.Forms
             }
             dgvCart.Rows.RemoveAt(dgvCart.SelectedRows[0].Index);
             dgvCart.ClearSelection();
+            CalculateSubTotal();
+            CalculateGrandTotal();
         }
         private void btnClearAll_Click(object sender, EventArgs e)
         {
@@ -228,6 +234,21 @@ namespace carDealer_Management_System.Forms
             }
             dgvCart.Rows.Clear();
         }
+        public void CalculateSubTotal()
+        {
+            foreach(DataGridViewRow row in dgvCart.Rows)
+            {
+                subtotal += Convert.ToDecimal(row.Cells["colPurchasePrice"].Value);
+            }
+            lblSubTotal.Text = subtotal.ToString();
+        }
+        public void CalculateGrandTotal()
+        {
+            decimal discount = Convert.ToInt32(numDiscount.Value);
+            decimal discountValue = subtotal - (discount / 100 * subtotal);
+            lblGrandTotal.Text = discountValue.ToString();
+        }
+
         private void btnSave_Click(object sender, EventArgs e)
         {
             try
@@ -294,9 +315,6 @@ namespace carDealer_Management_System.Forms
 
                         );
                 }
-
-
-
 
             }
             catch (Exception ex)

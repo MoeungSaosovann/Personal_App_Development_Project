@@ -363,7 +363,7 @@
             this.dgvCart.Name = "dgvCart";
             this.dgvCart.ReadOnly = true;
             this.dgvCart.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvCart.Size = new System.Drawing.Size(663, 342);
+            this.dgvCart.Size = new System.Drawing.Size(698, 342);
             this.dgvCart.TabIndex = 6;
             // 
             // colProductName
@@ -406,7 +406,7 @@
             // 
             this.label11.AutoSize = true;
             this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label11.Location = new System.Drawing.Point(908, 670);
+            this.label11.Location = new System.Drawing.Point(881, 670);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(120, 20);
             this.label11.TabIndex = 24;
@@ -416,7 +416,7 @@
             // 
             this.label12.AutoSize = true;
             this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label12.Location = new System.Drawing.Point(908, 632);
+            this.label12.Location = new System.Drawing.Point(881, 632);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(80, 20);
             this.label12.TabIndex = 23;
@@ -427,7 +427,7 @@
             // 
             this.label13.AutoSize = true;
             this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label13.Location = new System.Drawing.Point(908, 597);
+            this.label13.Location = new System.Drawing.Point(881, 597);
             this.label13.Name = "label13";
             this.label13.Size = new System.Drawing.Size(104, 20);
             this.label13.TabIndex = 22;
@@ -437,7 +437,7 @@
             // 
             this.lblSubTotal.AutoSize = true;
             this.lblSubTotal.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSubTotal.Location = new System.Drawing.Point(1034, 597);
+            this.lblSubTotal.Location = new System.Drawing.Point(1007, 597);
             this.lblSubTotal.Name = "lblSubTotal";
             this.lblSubTotal.Size = new System.Drawing.Size(40, 20);
             this.lblSubTotal.TabIndex = 25;
@@ -447,7 +447,7 @@
             // 
             this.lblGrandTotal.AutoSize = true;
             this.lblGrandTotal.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblGrandTotal.Location = new System.Drawing.Point(1034, 670);
+            this.lblGrandTotal.Location = new System.Drawing.Point(1007, 670);
             this.lblGrandTotal.Name = "lblGrandTotal";
             this.lblGrandTotal.Size = new System.Drawing.Size(40, 20);
             this.lblGrandTotal.TabIndex = 26;
@@ -455,9 +455,9 @@
             // 
             // numDiscount
             // 
-            this.numDiscount.Location = new System.Drawing.Point(1018, 632);
+            this.numDiscount.Location = new System.Drawing.Point(1011, 632);
             this.numDiscount.Name = "numDiscount";
-            this.numDiscount.Size = new System.Drawing.Size(56, 20);
+            this.numDiscount.Size = new System.Drawing.Size(63, 20);
             this.numDiscount.TabIndex = 27;
             // 
             // btnSave
@@ -564,7 +564,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1084, 759);
+            this.ClientSize = new System.Drawing.Size(1124, 759);
             this.Controls.Add(this.flpVehicle);
             this.Controls.Add(this.flpProduct);
             this.Controls.Add(this.flpCategory);
