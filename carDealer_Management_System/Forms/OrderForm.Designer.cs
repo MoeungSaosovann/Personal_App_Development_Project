@@ -406,7 +406,7 @@
             // 
             this.label11.AutoSize = true;
             this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label11.Location = new System.Drawing.Point(605, 685);
+            this.label11.Location = new System.Drawing.Point(908, 670);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(120, 20);
             this.label11.TabIndex = 24;
@@ -416,7 +416,7 @@
             // 
             this.label12.AutoSize = true;
             this.label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label12.Location = new System.Drawing.Point(605, 647);
+            this.label12.Location = new System.Drawing.Point(908, 632);
             this.label12.Name = "label12";
             this.label12.Size = new System.Drawing.Size(80, 20);
             this.label12.TabIndex = 23;
@@ -427,7 +427,7 @@
             // 
             this.label13.AutoSize = true;
             this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label13.Location = new System.Drawing.Point(605, 612);
+            this.label13.Location = new System.Drawing.Point(908, 597);
             this.label13.Name = "label13";
             this.label13.Size = new System.Drawing.Size(104, 20);
             this.label13.TabIndex = 22;
@@ -437,7 +437,7 @@
             // 
             this.lblSubTotal.AutoSize = true;
             this.lblSubTotal.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSubTotal.Location = new System.Drawing.Point(731, 612);
+            this.lblSubTotal.Location = new System.Drawing.Point(1034, 597);
             this.lblSubTotal.Name = "lblSubTotal";
             this.lblSubTotal.Size = new System.Drawing.Size(40, 20);
             this.lblSubTotal.TabIndex = 25;
@@ -447,7 +447,7 @@
             // 
             this.lblGrandTotal.AutoSize = true;
             this.lblGrandTotal.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblGrandTotal.Location = new System.Drawing.Point(731, 685);
+            this.lblGrandTotal.Location = new System.Drawing.Point(1034, 670);
             this.lblGrandTotal.Name = "lblGrandTotal";
             this.lblGrandTotal.Size = new System.Drawing.Size(40, 20);
             this.lblGrandTotal.TabIndex = 26;
@@ -455,7 +455,7 @@
             // 
             // numDiscount
             // 
-            this.numDiscount.Location = new System.Drawing.Point(715, 647);
+            this.numDiscount.Location = new System.Drawing.Point(1018, 632);
             this.numDiscount.Name = "numDiscount";
             this.numDiscount.Size = new System.Drawing.Size(56, 20);
             this.numDiscount.TabIndex = 27;
@@ -464,34 +464,37 @@
             // 
             this.btnSave.BackColor = System.Drawing.Color.Lime;
             this.btnSave.ForeColor = System.Drawing.Color.Black;
-            this.btnSave.Location = new System.Drawing.Point(698, 719);
+            this.btnSave.Location = new System.Drawing.Point(983, 704);
             this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(73, 28);
+            this.btnSave.Size = new System.Drawing.Size(91, 43);
             this.btnSave.TabIndex = 28;
             this.btnSave.Text = "Save Order";
             this.btnSave.UseVisualStyleBackColor = false;
+            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
             // 
             // btnRemove
             // 
             this.btnRemove.BackColor = System.Drawing.Color.Red;
             this.btnRemove.ForeColor = System.Drawing.Color.Black;
-            this.btnRemove.Location = new System.Drawing.Point(625, 720);
+            this.btnRemove.Location = new System.Drawing.Point(876, 704);
             this.btnRemove.Name = "btnRemove";
-            this.btnRemove.Size = new System.Drawing.Size(67, 28);
+            this.btnRemove.Size = new System.Drawing.Size(83, 43);
             this.btnRemove.TabIndex = 29;
             this.btnRemove.Text = "Remove";
             this.btnRemove.UseVisualStyleBackColor = false;
+            this.btnRemove.Click += new System.EventHandler(this.btnRemove_Click);
             // 
             // btnClear
             // 
             this.btnClear.BackColor = System.Drawing.Color.Blue;
             this.btnClear.ForeColor = System.Drawing.Color.Black;
-            this.btnClear.Location = new System.Drawing.Point(552, 719);
+            this.btnClear.Location = new System.Drawing.Point(751, 704);
             this.btnClear.Name = "btnClear";
-            this.btnClear.Size = new System.Drawing.Size(67, 28);
+            this.btnClear.Size = new System.Drawing.Size(87, 43);
             this.btnClear.TabIndex = 30;
             this.btnClear.Text = "Clear All";
             this.btnClear.UseVisualStyleBackColor = false;
+            this.btnClear.Click += new System.EventHandler(this.btnClearAll_Click);
             // 
             // label16
             // 

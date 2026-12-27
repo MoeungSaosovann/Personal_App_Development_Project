@@ -94,12 +94,12 @@ namespace carDealer_Management_System.Forms
                 selectStore = storeId;
                 flpBrand.Controls.Clear();
                 LoadBrand(selectStore);
-            }    
+            }
         }
         private void LoadBrand(int storeId)
         {
             List<BrandModel> brands = brandService.GetBrandByStore(storeId);
-            foreach(BrandModel brand in brands)
+            foreach (BrandModel brand in brands)
             {
                 Button btnBrand = new Button();
                 btnBrand.Text = brand.BrandName;
@@ -111,7 +111,7 @@ namespace carDealer_Management_System.Forms
             }
         }
 
-    
+
 
         private void BtnBrand_Click(object sender, EventArgs e)
         {
@@ -227,6 +227,92 @@ namespace carDealer_Management_System.Forms
                 MessageBox.Show("Card is empty.");
             }
             dgvCart.Rows.Clear();
+        }
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (cbStore.SelectedValue == null)
+                {
+                    MessageBox.Show("Please select store.");
+                    return;
+                }
+                Order order = new Order();
+                order.StoreId = Convert.ToInt32(cbStore.SelectedValue);
+                order.StaffId = Convert.ToInt32(cbStaff.SelectedValue);
+                order.OrderStatus = cbOrderStatus.SelectedItem.ToString();
+                order.OrderDate = DateTime.Now;
+                Customer customer = null;
+                if (rdbNewCustomer.Checked)
+                {
+                    customer.FirstName = txtFirstName.Text.Trim();
+                    customer.LastName = txtLastName.Text.Trim();
+                    customer.Phone = txtPhone.Text.Trim();
+                    customer.Email = txtEmail.Text.Trim();
+                    customer.City = txtCity.Text.Trim();
+
+                    if (string.IsNullOrWhiteSpace(customer.FirstName) ||
+                        (string.IsNullOrWhiteSpace(customer.LastName))
+                        )
+                    {
+                        MessageBox.Show("Please input customer infomation");
+                        return;
+                    }
+                }
+                else
+                {
+                    if (cbSelectCustomer.SelectedValue == null)
+                    {
+                        MessageBox.Show("Please select customer.");
+                        return;
+                    }
+
+                    order.CustomerId = Convert.ToInt32(cbSelectCustomer.SelectedValue);
+                }
+
+                List<OrderItem> orderItems = new List<OrderItem>();
+                foreach (DataGridViewRow row in dgvCart.Rows)
+                {
+                    OrderItem orderItem = new OrderItem();
+                    orderItem.VehicleId = Convert.ToInt32(row.Cells["colVehicleId"].Value);
+                    orderItem.Quantity = 1;
+                    orderItem.ListPrice = Convert.ToDecimal(row.Cells["colPurchasePrice"].Value);
+                    orderItem.Discount = 0;
+                    orderItems.Add(orderItem);
+                }
+
+                OrderService orderService = new OrderService();
+                int orderId = orderService.SaveOrder(order, customer, orderItems);
+
+                if (orderId != 0)
+                {
+                    MessageBox.Show(
+                        "Save Order Success : " + orderId,
+                        "Confirm Success",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information
+
+                        );
+                }
+
+
+
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnSave_Click_1(object sender, EventArgs e)
+        {
+
         }
     }
 }
